@@ -1,21 +1,22 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { cleanLines } from '../web/model.mjs';
-test('trims, removes blanks and preserves first-seen order', () => {
-  assert.deepEqual(cleanLines('  Halifax\nLangley\nHalifax\n\nVancouver  '), {
-    text: 'Halifax\nLangley\nVancouver', count: 3, removed: 1,
-  });
+import { annualCost, cents, costPerUse, validRows } from '../web/model.mjs';
+import { readFileSync } from 'node:fs';
+const examples = JSON.parse(readFileSync(new URL('../web/examples.json', import.meta.url)));
+test('decimal charges are exact and malformed bills are rejected', () => {
+  assert.equal(cents('19.99'), 1999);
+  for (const input of ['-1', '1e3', '9.999', '', '0', '90000000']) assert.throws(() => cents(input));
 });
-test('supports Windows and old Mac line endings', () => {
-  assert.equal(cleanLines('a\r\nb\ra').text, 'a\nb');
+test('all recurring periods and fractional monthly usage', () => {
+  for (const [period,n] of Object.entries({weekly:52, biweekly:26, fourweekly:13, monthly:12, quarterly:4, semiannual:2, annual:1})) {
+    assert.equal(annualCost({amount:'1.01',period}), 101*n);
+  }
+  assert.equal(costPerUse({amount:'9',period:'monthly',uses:'1.5'}),600);
+  assert.equal(costPerUse({amount:'9',period:'monthly',uses:''}),null);
 });
-test('empty text and whitespace produce an empty result', () => {
-  assert.deepEqual(cleanLines(' \n\t'), { text: '', count: 0, removed: 0 });
+test('all worked examples reconcile with their published annual values', () => {
+  assert.ok(examples.every(e => validRows(e.state)));
+  assert.deepEqual(examples.map(e => e.state.map(annualCost)), [[19200,10800],[12000,14400],[41600]]);
+  assert.deepEqual(examples[0].state.map(costPerUse),[800,150]);
+  assert.equal(validRows([{name:'X',amount:'1',period:'constructor',uses:''}]),false);
 });
-test('preserves case and Unicode', () => {
-  assert.equal(cleanLines('Québec\nquébec\n東京\nQuébec').text, 'Québec\nquébec\n東京');
-});
-test('treats markup as ordinary text', () => {
-  assert.equal(cleanLines('<script>alert(1)</script>\n<script>alert(1)</script>').text, '<script>alert(1)</script>');
-});
-test('rejects non-text input', () => { assert.throws(() => cleanLines(null), TypeError); });

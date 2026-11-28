@@ -1,16 +1,26 @@
 {
-  "id": "coolcode-tool-template",
-  "title": "CoolCode Tool Starter",
-  "description": "A browser-only example that trims lines and removes exact duplicates.",
-  "category": "security",
-  "tags": ["text", "lines", "duplicates"],
-  "icon": "scan-search",
-  "url": "/coolcode-tool-template/",
-  "source": "https://github.com/jsdyer/coolcode-tool-template",
+  "id": "subscriptionaudit",
+  "title": "Subscription Audit",
+  "description": "Add recurring bills to see what you spend per month, per year and each time you use a subscription.",
+  "category": "money",
+  "tags": [
+    "subscriptions",
+    "recurring bills",
+    "annual cost",
+    "cost per use",
+    "budget"
+  ],
+  "icon": "wallet",
+  "url": "/subscriptionaudit/",
+  "source": "https://github.com/jsdyer/subscriptionaudit",
   "hosting": "project",
   "access": "browser",
   "data_info": {
     "mode": "local",
-    "detail": "The browser reads the text you paste and compares its lines."
+    "detail": "Totals use the amounts, billing cycles and usage you enter."
+  },
+  "result_directory": {
+    "path": "examples/",
+    "title": "Subscription budget examples"
   }
 }

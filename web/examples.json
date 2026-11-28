@@ -1,0 +1,101 @@
+[
+  {
+    "slug": "streaming-cost-per-use",
+    "title": "What does a streaming subscription cost per viewing?",
+    "description": "Compare a $16 monthly streaming subscription used twice a month with a $9 service used six times.",
+    "details": [
+      "At two viewings per month, the $16 service costs $8 per viewing. At six viewings, the $9 service costs $1.50 per viewing. Count the same type of use for both services, such as a movie night or one episode.",
+      "If you pause the $16 service for a full year and keep the other, your example budget falls from $300 to $108. Check your own renewal date before making a change."
+    ],
+    "values": [
+      [
+        "Streaming A",
+        "$16 × 12 = $192/year",
+        "$16 ÷ 2 = $8/use"
+      ],
+      [
+        "Streaming B",
+        "$9 × 12 = $108/year",
+        "$9 ÷ 6 = $1.50/use"
+      ]
+    ],
+    "state": [
+      {
+        "name": "Streaming A",
+        "amount": "16",
+        "period": "monthly",
+        "uses": "2"
+      },
+      {
+        "name": "Streaming B",
+        "amount": "9",
+        "period": "monthly",
+        "uses": "6"
+      }
+    ]
+  },
+  {
+    "slug": "annual-or-monthly-plan",
+    "title": "Is an annual plan cheaper than paying monthly?",
+    "description": "Compare a $120 annual membership with a $12 monthly option and find the break-even point.",
+    "details": [
+      "A $120 annual plan averages $10 per month. Twelve monthly payments of $12 cost $144, a $24 difference for a full year.",
+      "Ten monthly payments also total $120. If you expect to subscribe for fewer than ten months, the monthly option costs less in this example. The calculator opens with both options as separate lines for comparison. Remove one to budget for the option you choose."
+    ],
+    "values": [
+      [
+        "Annual option",
+        "$120 per year",
+        "$10/month on average"
+      ],
+      [
+        "Monthly option",
+        "$12 per month",
+        "$144/year"
+      ]
+    ],
+    "state": [
+      {
+        "name": "Annual option",
+        "amount": "120",
+        "period": "annual",
+        "uses": ""
+      },
+      {
+        "name": "Monthly option",
+        "amount": "12",
+        "period": "monthly",
+        "uses": ""
+      }
+    ]
+  },
+  {
+    "slug": "four-week-billing",
+    "title": "How much does a bill every four weeks cost per month?",
+    "description": "A $32 charge every four weeks works out to $416 over 52 weeks, or about $34.67 per calendar month.",
+    "details": [
+      "Every four weeks is a 28-day cycle. In a 52-week budget there are 13 payments. Multiplying by 12 would leave $32 out of the estimate.",
+      "The monthly figure smooths those 13 payments over 12 months. Actual charge dates depend on the billing calendar, so one calendar month can contain two payments."
+    ],
+    "values": [
+      [
+        "Every four weeks",
+        "$32 × 13 payments",
+        "$416 per budget year"
+      ],
+      [
+        "Monthly equivalent",
+        "$416 ÷ 12",
+        "$34.67/month"
+      ]
+    ],
+    "state": [
+      {
+        "name": "Fitness pass",
+        "amount": "32",
+        "period": "fourweekly",
+        "uses": ""
+      }
+    ]
+  }
+]
