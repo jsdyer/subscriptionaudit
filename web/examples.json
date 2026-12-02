@@ -97,5 +97,49 @@
         "uses": ""
       }
     ]
+  },
+  {
+    "slug": "automatic-card-vs-manual-bank-payment",
+    "title": "What does a 2.4% automatic payment fee cost on a monthly bill?",
+    "description": "Compare a $250 monthly invoice paid automatically with a 2.4% fee or manually by a fee-free bank transfer. See annual cash costs and the value of the extra time.",
+    "details": [
+      "A $250 invoice produces a $6 fee at 2.4%. Paying automatically costs $256 each month, or $3,072 over twelve invoices. The manual bank transfer in this example costs $3,000 a year.",
+      "If arranging each transfer takes ten extra minutes, the twelve payments take two extra hours over the year. The $72 cash saving works out to $36 per hour of that time. Enter your own time estimate and fees to see how the comparison changes.",
+      "The calculator assumes both methods pay the same invoice on time. A biller must offer an automatic method for it to be selectable in real life. Check the terms on your invoice or payment agreement."
+    ],
+    "values": [
+      [
+        "Automatic payment",
+        "$6 per invoice",
+        "$3,072 per year"
+      ],
+      [
+        "Manual transfer",
+        "$0 fee per invoice",
+        "$3,000 per year"
+      ],
+      [
+        "Time spent",
+        "10 minutes × 12 payments",
+        "$72 saved over 2 hours"
+      ]
+    ],
+    "state": [
+      {
+        "name": "Example monthly invoice",
+        "amount": "250",
+        "period": "monthly",
+        "uses": ""
+      }
+    ],
+    "payment": {
+      "amount": "250",
+      "period": "monthly",
+      "autoPercent": "2.4",
+      "autoFixed": "",
+      "manualPercent": "",
+      "manualFixed": "",
+      "minutes": "10"
+    }
   }
 ]

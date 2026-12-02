@@ -47,3 +47,5 @@ footer {padding:1rem 0 2rem;border-top:1px solid var(--line);}
 [hidden] {display:none !important;}
 .skip {position:absolute;top:-5rem;} .skip:focus {top:.5rem;background:white;}
 @media(max-width:35rem){ .fields label {flex-basis:calc(50% - .75rem);} .fields label:first-child {flex-basis:100%;} .numbers li>*{flex-basis:100%;} .numbers li {gap:.15rem;} }
+
+#fee-output:not(:empty){margin-top:1rem}#fee-form fieldset{margin-bottom:.8rem}#payment-methods{scroll-margin-top:1rem}

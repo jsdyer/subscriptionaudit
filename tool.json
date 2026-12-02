@@ -1,7 +1,7 @@
 {
   "id": "subscriptionaudit",
   "title": "Subscription Audit",
-  "description": "Add recurring bills to see what you spend per month, per year and each time you use a subscription.",
+  "description": "Calculate subscription costs per month, year and use, or compare the fees and time involved in paying a recurring bill automatically or manually.",
   "category": "money",
   "tags": [
     "subscriptions",
@@ -17,7 +17,7 @@
   "access": "browser",
   "data_info": {
     "mode": "local",
-    "detail": "Totals use the amounts, billing cycles and usage you enter."
+    "detail": "Calculations use the invoice amounts, billing frequencies, fees, usage and payment time you enter."
   },
   "result_directory": {
     "path": "examples/",

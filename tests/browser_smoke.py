@@ -64,6 +64,27 @@ def run():
             page.screenshot(path=str(screenshots / "mobile.png"), full_page=True)
             page.set_viewport_size({"width": 1200, "height": 900})
             page.screenshot(path=str(screenshots / "desktop.png"), full_page=True)
+            page.goto(url + "examples/automatic-card-vs-manual-bank-payment/")
+            expect(page.locator("main")).to_contain_text("$72")
+            page.get_by_role("link",name="Try these figures in Subscription Audit").click()
+            expect(page.locator("#fee-output")).to_contain_text("$36.00 per hour")
+            expect(page.locator("#fee-output")).to_contain_text("$3,072.00")
+            payment = page.locator("#fee-form")
+            payment.locator('[name="amount"]').fill("100.00")
+            expect(page.locator("#fee-output")).to_contain_text("Figures changed")
+            payment.get_by_role("button").click()
+            expect(page.locator("#fee-output")).to_contain_text("$28.80 per year")
+            page.locator("#records").get_by_role("button",name="Compare fees").click()
+            expect(payment.locator('[name="amount"]')).to_have_value("250")
+            expect(page.locator("#fee-output")).to_be_empty()
+            payment.locator('[name="autoPercent"]').fill("-1")
+            payment.get_by_role("button").click()
+            expect(page.locator("#fee-output")).to_contain_text("from 0 to 100")
+            expect(page.locator("#annual")).to_have_text("$3,000.00")
+            assert "250" not in page.url
+            assert page.evaluate("localStorage.length")==0
+            page.set_viewport_size({"width":320, "height":800})
+            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
             assert not errors, errors
             browser.close()
     finally:

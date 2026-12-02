@@ -29,4 +29,7 @@ class ExampleTests(unittest.TestCase):
                 page = (root / "dist" / path / "index.html").read_text()
                 self.assertIn(f'rel="canonical" href="{url + path}"', page)
                 if path != "examples/":
-                    self.assertIn('href="../../?example=' + path.split("/")[1] + '"', page)
+                    slug = path.split("/")[1]
+                    example = next(e for e in examples if e["slug"] == slug)
+                    anchor = "#payment-methods" if example.get("payment") else ""
+                    self.assertIn(f'href="../../?example={slug}{anchor}"', page)

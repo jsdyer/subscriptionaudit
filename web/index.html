@@ -4,6 +4,7 @@
 {{VISIT_COUNTER}}</head><body data-tool-id="{{TOOL_ID}}">
 <a class="skip" href="#main">Skip to content</a><header><a href="https://coolcode.ca/">CoolCode.ca</a><a href="{{SOURCE_URL}}">Source code</a></header>
 <main id="main"><h1>{{TITLE}}</h1><p class="intro">{{DESCRIPTION}}</p>{{COMMITMENTS}}
+<p><a href="#payment-methods">Compare automatic and manual payment fees</a></p>
 <p id="example" hidden></p><noscript>Enable JavaScript to enter your own figures, or <a href="./examples/">read the worked examples</a>.</noscript>
 
 <section><h2 id="form-title">Add a subscription</h2><p>Use the final charge on your bill. Enter all amounts in Canadian dollars.</p>
@@ -15,6 +16,18 @@
 <p id="empty">Add your first subscription to see its annual cost.</p><ul id="records" class="records"></ul>
 <p class="note">Weekly estimates use 52 payments per year, every two weeks 26, and every four weeks 13. Monthly averages spread the annual estimate over 12 months. Your actual billing calendar can vary.</p></section>
 
+<section id="payment-methods"><h2>Compare automatic and manual payment fees</h2>
+<p>Enter the invoice total before payment-method fees. Use the rates and flat charges quoted to you. Leave unused fields blank.</p>
+<form id="fee-form"><div class="fields"><label>Invoice before fees (CAD)<input name="amount" inputmode="decimal" required maxlength="10" placeholder="250.00"></label>
+<label>Payment frequency<select name="period"></select></label></div>
+<fieldset><legend>Automatic payment</legend><div class="fields"><label>Fee (%)<input name="autoPercent" inputmode="decimal" placeholder="0" maxlength="6"></label>
+<label>Fixed fee per payment (CAD)<input name="autoFixed" inputmode="decimal" placeholder="0.00" maxlength="10"></label></div></fieldset>
+<fieldset><legend>Manual payment</legend><div class="fields"><label>Fee (%)<input name="manualPercent" inputmode="decimal" placeholder="0" maxlength="6"></label>
+<label>Fixed fee per payment (CAD)<input name="manualFixed" inputmode="decimal" placeholder="0.00" maxlength="10"></label>
+<label>Extra minutes per payment<input name="minutes" inputmode="numeric" placeholder="0" maxlength="4"></label></div></fieldset>
+<button>Compare payment methods</button></form><div id="fee-output" role="status" aria-live="polite"></div>
+<p class="note">Percentage fees are rounded to the nearest cent on each invoice. The time estimate is separate from cash costs. This comparison stays in the tab and does not change your subscription budget.</p>
+<p><a href="./examples/automatic-card-vs-manual-bank-payment/">What does a 2.4% fee cost on a monthly bill?</a> · <a href="https://www.canada.ca/en/financial-consumer-agency/services/banking/preauthorized-debit.html">How Canadian pre-authorized debits work</a></p></section>
 <section><h2>Keep a copy</h2><p id="storage-status" role="status">Entries stay in this tab. Saving is optional.</p>
 <div class="actions"><button type="button" id="save" class="secondary">Save on this device</button><button id="forget" class="secondary" type="button">Delete saved copy</button></div></section>
 <section><h2>Worked examples</h2><p><a href="./examples/">Explore all examples</a> or <a href="/plancost/">compare phone and internet plans</a>.</p></section>

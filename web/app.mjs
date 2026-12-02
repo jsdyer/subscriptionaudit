@@ -1,3 +1,4 @@
+import { compareBill } from './payment.mjs';
 import { annualCost, cents, costPerUse, intervals, validRows } from './model.mjs';
 import { action, changed, el, localDraft, money, tag } from './ui.mjs';
 
@@ -35,7 +36,7 @@ function render() {
     text.append(tag('strong', row.name), tag('span', money(cents(row.amount)) + ' · ' + intervals[row.period][0], 'detail'),
       tag('span', money(annualCost(row)) + '/year' + (perUse === null ? '' : ' · ' + money(perUse) + '/use'), 'detail'));
     const controls = tag('div', undefined, 'actions');
-    controls.append(action('Edit', () => edit(i)), action('Remove', () => {
+    controls.append(action('Compare fees', () => compareBill(row)), action('Edit', () => edit(i)), action('Remove', () => {
       rows.splice(i, 1); newEntry(); changed(); render();
     }));
     li.append(text, controls);

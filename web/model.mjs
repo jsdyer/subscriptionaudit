@@ -23,3 +23,30 @@ export function validRows(rows) {
       && (row.uses === '' || (/^\d+(\.\d{1,2})?$/.test(row.uses) && Number(row.uses) > 0 && Number(row.uses) <= 1e6)));
   } catch { return false; }
 }
+
+function feeCents(amount, rate, fixed) {
+  const percent = rate.trim() || '0';
+  const flat = fixed.trim() || '0';
+  if (!/^\d{1,3}(\.\d{1,2})?$/.test(percent) || Number(percent) > 100)
+    throw Error('Enter each percentage fee from 0 to 100 with up to two decimal places.');
+  if (!/^\d{1,7}(\.\d{1,2})?$/.test(flat))
+    throw Error('Enter each fixed fee in Canadian dollars with up to two decimal places.');
+  const basisPoints = Number(percent) === 0 ? 0 : cents(percent);
+  const fixedCents = Number(flat) === 0 ? 0 : cents(flat);
+  return Math.floor((amount * basisPoints + 5000) / 10000) + fixedCents;
+}
+
+export function paymentComparison({amount, period, autoPercent, autoFixed, manualPercent, manualFixed, minutes}) {
+  if (!Object.hasOwn(intervals, period)) throw Error('Choose a valid billing interval.');
+  if (!/^\d{1,4}$/.test(minutes || '0') || Number(minutes) > 1440)
+    throw Error('Enter additional manual time as 0 to 1,440 whole minutes per payment.');
+  const bill = cents(amount);
+  const payments = intervals[period][1];
+  const automaticFee = feeCents(bill, autoPercent, autoFixed);
+  const manualFee = feeCents(bill, manualPercent, manualFixed);
+  const annualSavings = (automaticFee - manualFee) * payments;
+  const annualMinutes = Number(minutes) * payments;
+  return {payments, automaticFee, manualFee, autoTotal: (bill + automaticFee) * payments,
+    manualTotal: (bill + manualFee) * payments, annualSavings, annualMinutes,
+    breakEvenHourly: annualSavings > 0 && annualMinutes > 0 ? annualSavings * 60 / annualMinutes : null};
+}

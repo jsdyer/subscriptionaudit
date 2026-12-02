@@ -9,7 +9,7 @@ def build_examples(stage, tool, slug_pattern):
     slugs = [e["slug"] for e in examples]
     if len(slugs) != len(set(slugs)) or not all(slug_pattern.fullmatch(s) for s in slugs):
         raise ValueError("Example paths must use unique, lowercase slugs")
-    presets = {e["slug"]: {"title": e["title"], "state": e["state"]} for e in examples}
+    presets = {e["slug"]: {k: e[k] for k in ("title", "state", "payment") if k in e} for e in examples}
     (stage / "presets.mjs").write_text("export const presets = " + json.dumps(presets, ensure_ascii=False) + ";\n")
     (stage / "examples.json").unlink()
     folder = stage / "examples"
@@ -39,7 +39,8 @@ def build_examples(stage, tool, slug_pattern):
         directory.mkdir()
         rows = "".join(f'<li><strong>{escape(label)}</strong><span>{escape(a)}</span><span>{escape(b)}</span></li>' for label, a, b in e["values"])
         details = "".join(f'<p>{escape(text)}</p>' for text in e["details"])
-        contents = f'<section><h2>Worked example</h2><ul class="numbers">{rows}</ul>{details}<a class="button" href="../../?example={slug}">Try these figures in {name}</a></section><p><a href="../">Explore all examples</a></p>'
+        anchor = "#payment-methods" if "payment" in e else ""
+        contents = f'<section><h2>Worked example</h2><ul class="numbers">{rows}</ul>{details}<a class="button" href="../../?example={slug}{anchor}">Try these figures in {name}</a></section><p><a href="../">Explore all examples</a></p>'
         publish(directory / "index.html", slug + "/", e["title"], e["description"], contents, "../../")
     if owned:
         root = ET.Element("urlset", xmlns="http://www.sitemaps.org/schemas/sitemap/0.9")

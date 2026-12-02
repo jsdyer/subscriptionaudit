@@ -5,8 +5,10 @@
 Add recurring bills to see what you spend per month, per year and each time you use a subscription.
 
 <!-- coolcode:guide -->
-Enter each bill's final charge in the same currency and choose its billing interval. Add typical uses per month to compare cost per use. Annual estimates use 52 weekly, 26 fortnightly, 13 four-weekly or 12 monthly payments. A calendar year's actual billing dates can vary.
+Enter each bill's final charge in the same currency and choose its billing interval. Add typical uses per month to compare cost per use. Annual estimates use 52 weekly, 26 fortnightly, 13 four-weekly or 12 monthly payments. A calendar year's actual billing dates can vary. Select Compare fees beside a bill to compare automatic and manual payments. The calculator shows annual cash costs and how much the fee saving is worth per extra hour spent paying manually.
 <!-- /coolcode:guide -->
+
+[Compare an automatic card charge with a fee-free bank transfer](https://coolcode.ca/subscriptionaudit/examples/automatic-card-vs-manual-bank-payment/). The fee comparison uses the same billing frequencies as the budget. It rounds percentage fees to cents per invoice, adds each fixed fee, then annualizes. Use the invoice amount before method-specific fees. Rewards, late payments and taxes on processing fees are outside the estimate. Minutes describe additional manual-payment effort. These comparison inputs stay in the tab and are outside the saved subscription budget.
 
 ## Privacy and storage
 
@@ -14,7 +16,7 @@ Personal entries are processed in memory. “Save on this device” explicitly s
 
 ## Expand or customize
 
-Add any number of entries through the form. For a public worked example, add a record to `web/examples.json` with a unique slug, title, description, explanation, example rows and editable state following the existing examples. Only publish fictional examples there. The build creates crawlable pages and a scoped sitemap from that file. Form arithmetic is in `web/model.mjs`; verify changes with the tests below. No external data feed or scheduled refresh is used.
+Add any number of entries through the form. For a public worked example, add a record to `web/examples.json` with a unique slug, title, description, explanation, example rows and editable state following the existing examples. Add a `payment` object with the invoice amount, interval, automatic/manual fee percentages, fixed fees and extra manual minutes for an editable payment comparison. Only publish fictional examples there. The build creates crawlable pages and a scoped sitemap from that file. Form arithmetic is in `web/model.mjs`; verify changes with the tests below. No external data feed or scheduled refresh is used.
 
 ## Develop and publish
 
