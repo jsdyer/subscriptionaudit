@@ -43,6 +43,11 @@ def run():
             page.locator("#add").click()
             expect(page.locator("#annual")).to_have_text("$143.88")
             expect(page.locator("#records")).to_contain_text("$6.00/use")
+            page.locator("#records input").uncheck()
+            expect(page.locator("#annual")).to_have_text("$0.00")
+            expect(page.locator("#difference")).to_contain_text("$143.88 less")
+            page.locator("#restore").click()
+            expect(page.locator("#annual")).to_have_text("$143.88")
             assert not requests and page.url == url
             assert page.evaluate("localStorage.length") == 0
             page.locator("#save").click()

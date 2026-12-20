@@ -36,3 +36,10 @@ test('payment fees and manual time in the editable example', () => {
     {period:'__proto__'},{amount:'0'},{autoPercent:'0.001'}])
     assert.throws(()=>paymentComparison({...preset,...override}));
 });
+
+test('a preview can exclude just one of two identical bills', async () => {
+  const {previewBudget} = await import('../web/model.mjs');
+  const bill = {name:'A', amount:'11.99', period:'monthly', uses:''};
+  const twin = {...bill};
+  assert.deepEqual(previewBudget([bill, twin], new Set([twin])), {annual:14388, savings:14388});
+});

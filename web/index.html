@@ -3,18 +3,37 @@
 <title>Subscription cost calculator for monthly and annual bills · CoolCode</title><link rel="stylesheet" href="./style.css"><script type="module" src="./app.mjs"></script>
 {{VISIT_COUNTER}}</head><body data-tool-id="{{TOOL_ID}}">
 <a class="skip" href="#main">Skip to content</a><header><a href="https://coolcode.ca/">CoolCode.ca</a><a href="{{SOURCE_URL}}">Source code</a></header>
-<main id="main"><h1>{{TITLE}}</h1><p class="intro">{{DESCRIPTION}}</p>{{COMMITMENTS}}
-<p><a href="#payment-methods">Compare automatic and manual payment fees</a></p>
+<main id="main">
+<div class="cover"><div>
+<h1>{{TITLE}}</h1><p class="intro">See what each subscription costs per use, per month and per year. Try leaving one out to see how much you’d save.</p>
+{{COMMITMENTS}}
+</div><svg class="cycle" viewBox="0 0 300 205" fill="none" aria-hidden="true">
+<ellipse cx="147" cy="110" rx="136" ry="69" transform="rotate(-17 147 110)" stroke="#9c8de8" stroke-dasharray="4 5" stroke-width="2"/>
+<g transform="rotate(10 161 88)" stroke="#2c2350" stroke-width="3">
+<rect x="73" y="27" width="170" height="116" rx="14" fill="#3a286c" transform="translate(4 6)"/>
+<rect x="73" y="27" width="170" height="116" rx="14" fill="#9778ff"/>
+<path d="M74 52H242" stroke-width="17"/>
+<path d="M91 83h24m6 0h24m6 0h24m6 0h24" stroke="white" stroke-width="6"/>
+</g>
+<g transform="rotate(-10 127 133)" stroke="#2c2350" stroke-width="3"><rect x="47" y="74" width="161" height="107" rx="14" fill="#35245a" transform="translate(4 6)"/><rect x="47" y="74" width="161" height="107" rx="14" fill="#fafff4"/>
+<path d="M47 109V89q0-15 15-15h131q15 0 15 15v20Z" fill="#c5f37e"/><path d="M78 65v21m98-21v21" stroke-linecap="round" stroke-width="9"/>
+<path d="M64 128h128m-128 16h128m-128 16h128" stroke="#ab9ed1" stroke-dasharray="12 11" stroke-width="8"/><circle cx="116" cy="143" r="12" fill="#f9a46c"/></g>
+<circle cx="225" cy="136" r="43" fill="#c5f37e" stroke="#2c2350" stroke-width="3"/>
+<path d="M244 129a20 20 0 0 0-38 2m-4-15 3 16 14-5m-13 16a20 20 0 0 0 38-2m4 15-3-16-14 5" stroke="#2c2350" stroke-width="5" stroke-linejoin="round"/>
+<path d="M37 19q0 21 17 21-17 0-17 22 0-22-17-22 17 0 17-21M273 59q0 15 12 15-12 0-12 16 0-16-12-16 12 0 12-15" fill="#6948da"/>
+</svg></div>
+<nav class="jump"><a href="#form-title">Add a bill</a><a href="#budget">See totals</a><a href="#payment-methods">Compare payment fees</a></nav>
 <p id="example" hidden></p><noscript>Enable JavaScript to enter your own figures, or <a href="./examples/">read the worked examples</a>.</noscript>
 
-<section><h2 id="form-title">Add a subscription</h2><p>Use the final charge on your bill. Enter all amounts in Canadian dollars.</p>
+<div class="desk"><section><h2 id="form-title">Add a subscription</h2><p>Enter the full charge in Canadian dollars.</p>
 <form id="form"><div class="fields"><label>Subscription name<input id="name" required maxlength="100" placeholder="e.g. Music membership"></label><label>Charge (CAD)<input id="amount" type="text" inputmode="decimal" pattern="[0-9]+([.][0-9]{1,2})?" maxlength="11" required placeholder="12.99"></label>
 <label>Billing interval<select id="period"></select></label><label>Uses per month (optional)<input type="number" id="uses" min="0.01" max="1000000" step="0.01" placeholder="e.g. 5"></label></div>
 <div class="actions"><button id="add">Add subscription</button><button type="button" class="secondary" id="cancel" hidden>Cancel edit</button></div>
 </form><p><a href="?example=streaming-cost-per-use">Try a streaming example</a></p></section>
-<section><h2>Your recurring costs</h2><div class="totals" aria-live="polite"><div><span>Monthly average</span><strong id="monthly">$0.00</strong></div><div><span>Annual estimate</span><strong id="annual">$0.00</strong></div></div>
+<section id="budget"><h2>Your recurring costs</h2><div class="totals" aria-live="polite"><div><span>Monthly average</span><strong id="monthly">$0.00</strong></div><div><span>Annual estimate</span><strong id="annual">$0.00</strong></div></div>
+<div id="scenario" hidden><p id="difference" role="status"></p><button type="button" id="restore" class="secondary" hidden>Include all</button></div>
 <p id="empty">Add your first subscription to see its annual cost.</p><ul id="records" class="records"></ul>
-<p class="note">Weekly estimates use 52 payments per year, every two weeks 26, and every four weeks 13. Monthly averages spread the annual estimate over 12 months. Your actual billing calendar can vary.</p></section>
+<p class="note">Weekly estimates use 52 payments per year, every two weeks 26, and every four weeks 13. Monthly averages spread the annual estimate over 12 months. Your actual billing calendar can vary.</p></section></div>
 
 <section id="payment-methods"><h2>Compare automatic and manual payment fees</h2>
 <p>Enter the invoice total before payment-method fees. Use the rates and flat charges quoted to you. Leave unused fields blank.</p>

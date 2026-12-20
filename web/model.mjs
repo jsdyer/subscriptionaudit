@@ -50,3 +50,12 @@ export function paymentComparison({amount, period, autoPercent, autoFixed, manua
     manualTotal: (bill + manualFee) * payments, annualSavings, annualMinutes,
     breakEvenHourly: annualSavings > 0 && annualMinutes > 0 ? annualSavings * 60 / annualMinutes : null};
 }
+
+export function previewBudget(rows, omitted) {
+  let annual = 0, savings = 0;
+  for (const row of rows) {
+    if (omitted.has(row)) savings += annualCost(row);
+    else annual += annualCost(row);
+  }
+  return {annual, savings};
+}

@@ -21,3 +21,11 @@ Add any number of entries through the form. For a public worked example, add a r
 ## Develop and publish
 
 Run `node --test tests/*.test.mjs`, `python3 -m unittest discover -s tests -v` and `python3 scripts/build.py`. Serve `dist/` with `python3 -m http.server --directory dist`. For browser tests install `tests/browser-requirements.txt` and Playwright Chromium, then run `python3 tests/browser_smoke.py`. Push to main to run the checks and deploy with the Pages workflow.
+
+## Try a different budget
+
+Uncheck any combination of bills to estimate a full year without those charges.
+The preview shows the remaining annual cost, its monthly average and the annual
+difference. Include all restores the full estimate. Editing a bill keeps its
+inclusion state. The selection stays in memory only. Save still writes every
+entry in the existing draft format, and reloading includes them all again.
