@@ -1,14 +1,17 @@
 {
   "id": "subscriptionaudit",
   "title": "Subscription Audit",
-  "description": "Calculate subscription costs per month, year and use, or compare the fees and time involved in paying a recurring bill automatically or manually.",
+  "description": "Add recurring bills to see your monthly and annual costs. Compare a cable bundle with seasonal streaming, or check payment fees.",
   "category": "money",
   "tags": [
     "subscriptions",
     "recurring bills",
     "annual cost",
     "cost per use",
-    "budget"
+    "budget",
+    "cable",
+    "streaming calendar",
+    "bundle prices"
   ],
   "icon": "wallet",
   "url": "/subscriptionaudit/",

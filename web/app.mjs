@@ -5,6 +5,9 @@ import { action, changed, el, localDraft, money, tag } from './ui.mjs';
 const rows = localDraft('subscriptionaudit', [], validRows);
 const omitted = new Set();
 let editIndex = null;
+let selectedBill = null;
+let planner = null;
+let projection = null;
 for (const [id, [label]] of Object.entries(intervals)) el('period').add(new Option(label, id));
 
 function newEntry() {
@@ -34,6 +37,7 @@ function updateTotals() {
   el('restore').hidden = !savings;
   el('annual').textContent = money(annual);
   el('monthly').textContent = money(annual / 12);
+  if (planner) syncBills();
 }
 el('restore').addEventListener('click', () => {
   omitted.clear();
@@ -85,3 +89,71 @@ el('form').addEventListener('submit', event => {
 for (const field of ['name', 'amount', 'uses']) el(field).addEventListener('input', () => el(field).setCustomValidity(''));
 el('cancel').addEventListener('click', newEntry);
 render();
+
+// This only previews a replacement. Neither the saved draft nor the bill list is modified.
+function showComparison() {
+  const target = el('tv-totals');
+  if (!projection) {
+    target.textContent = 'Check the prices in the planner below.';
+    return;
+  }
+  const others = rows.filter(r => !omitted.has(r) && r !== selectedBill);
+  const base = previewBudget(others, omitted).annual;
+  el('tv-note').textContent = 'Other included bills cost '+money(base)+' per year. '+
+    (selectedBill ? 'We left out the selected bill and used its price to start the planner.' :
+      'The planner starts with editable example prices.');
+  target.replaceChildren(...projection.map(({cable, replacement}, i) => {
+    const total = tag('article');
+    total.append(tag('strong', 'Year '+(i+1)+' · '+(cable === replacement ? 'Break even' :
+      money(Math.abs(cable-replacement))+(cable > replacement ? ' less switching' : ' more switching'))),
+      tag('span', 'Keep cable · '+money(base+cable)),
+      tag('span', 'Switch · '+money(base+replacement)));
+    return total;
+  }));
+}
+function syncBills() {
+  const picker = el('tv-bill');
+  const choices = [new Option('None · Add TV to the included bills','')];
+  for (const [index,row] of rows.entries()) {
+    if (row.period === 'monthly' && !omitted.has(row))
+      choices.push(new Option(row.name+' · '+money(cents(row.amount)), String(index)));
+  }
+  if (selectedBill && (!rows.includes(selectedBill) || omitted.has(selectedBill))) {
+    selectedBill = null;
+    projection = null;
+    planner.contentWindow.setBundlePrice?.(null);
+  }
+  picker.replaceChildren(...choices);
+  picker.value = selectedBill ? String(rows.indexOf(selectedBill)) : '';
+  showComparison();
+}
+el('tv-bill').onchange = event => {
+  const id = event.target.value;
+  selectedBill = id === '' ? null : rows[Number(id)];
+  planner.contentWindow.setBundlePrice?.(selectedBill ? cents(selectedBill.amount) : null);
+};
+el('tv-open').onclick = () => {
+  const open = el('tv-panel').hidden;
+  el('tv-open').setAttribute('aria-expanded',String(open));
+  el('tv-open').textContent = open ? 'Hide comparison' : 'Compare in my budget';
+  el('tv-panel').hidden = !open;
+  if (!open || planner) return;
+  planner = tag('iframe');
+  planner.id='tv-frame';
+  planner.title='Cord Cut Bench · adjust your two-year TV plan';
+  planner.src='./cordcutbench/';
+  planner.onload = () => {
+    const app = planner.contentWindow;
+    if (typeof app.connectBudget !== 'function') {
+      el('tv-totals').textContent='Planner unavailable. Try opening Cord Cut Bench on its own.';
+      return;
+    }
+    el('tv-bill').disabled=false;
+    app.connectBudget(years => { projection = years; showComparison(); });
+    if (selectedBill) app.setBundlePrice(cents(selectedBill.amount));
+  };
+  el('tv-totals').textContent='Opening the editable plan…';
+  el('tv-bill').disabled=true;
+  el('tv-editor').append(planner);
+  syncBills();
+};

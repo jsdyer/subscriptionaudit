@@ -103,3 +103,14 @@ button:hover,button.secondary:hover {background:#342165;color:white;}
   .cycle {display:block;position:absolute;right:0;top:-.5rem;width:18%;max-height:4.9rem;}
   .cover .intro {margin-top:clamp(1rem,5vw,1.7rem);}
 }
+
+#television {scroll-margin-top:5rem}
+#tv-panel {margin-top:1.2rem}
+#tv-editor {margin-top:1rem}
+#tv-frame {display:block;width:100%;height:80vh;height:80dvh;border:0;border-radius:.6rem}
+#tv-totals {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(18rem,100%),1fr));gap:.55rem}
+#tv-totals article {background:#302356;color:#fff;padding:1rem;border-radius:.7rem;overflow-wrap:anywhere}
+#tv-totals strong,#tv-totals span {display:block}
+#tv-totals strong {color:#d5f695;font-size:1.15rem}
+#tv-bill {max-width:100%}
+@media print {#tv-editor,#tv-open{display:none}}

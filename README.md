@@ -5,7 +5,7 @@
 Add recurring bills to see what you spend per month, per year and each time you use a subscription.
 
 <!-- coolcode:guide -->
-Enter each bill's final charge in the same currency and choose its billing interval. Add typical uses per month to compare cost per use. Annual estimates use 52 weekly, 26 fortnightly, 13 four-weekly or 12 monthly payments. A calendar year's actual billing dates can vary. Select Compare fees beside a bill to compare automatic and manual payments. The calculator shows annual cash costs and how much the fee saving is worth per extra hour spent paying manually.
+Enter each bill's final charge in the same currency and choose its billing interval. Add typical uses per month to compare cost per use. Annual estimates use 52 weekly, 26 fortnightly, 13 four-weekly or 12 monthly payments. A calendar year's actual billing dates can vary. Select Compare fees beside a bill to compare automatic and manual payments. The calculator shows annual cash costs and how much the fee saving is worth per extra hour spent paying manually. Choose a monthly TV bill under Cable or streaming to see two years of budget totals, including one-time switching costs.
 <!-- /coolcode:guide -->
 
 [Compare an automatic card charge with a fee-free bank transfer](https://coolcode.ca/subscriptionaudit/examples/automatic-card-vs-manual-bank-payment/). The fee comparison uses the same billing frequencies as the budget. It rounds percentage fees to cents per invoice, adds each fixed fee, then annualizes. Use the invoice amount before method-specific fees. Rewards, late payments and taxes on processing fees are outside the estimate. Minutes describe additional manual-payment effort. These comparison inputs stay in the tab and are outside the saved subscription budget.
@@ -29,3 +29,10 @@ The preview shows the remaining annual cost, its monthly average and the annual
 difference. Include all restores the full estimate. Editing a bill keeps its
 inclusion state. The selection stays in memory only. Save still writes every
 entry in the existing draft format, and reloading includes them all again.
+
+
+## Cord Cut Bench
+
+[Cord Cut Bench](https://coolcode.ca/subscriptionaudit/cordcutbench/) now builds from `merged/cordcutbench/`. Open Cable or streaming to compare two years against the included bills. Selecting a monthly bill removes that bill from the comparison baseline and pre-fills the bundle price. Uncheck overlapping streaming subscriptions in the main budget. Plan data stays in this tab. The preview changes no bills or saved drafts.
+
+Run the Python and Node suites at both roots, then `python3 scripts/build.py` and `python3 tests/combined.py` here. The parent Pages workflow runs both browser suites and publishes the combined site. Keep the original ID for saved links and visit counts. The [original history](https://github.com/jsdyer/cordcutbench/tree/5b98a30b7fb059c0bf55d9fccb9927396857775d) remains available.

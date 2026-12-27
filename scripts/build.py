@@ -5,6 +5,8 @@ import json
 from pathlib import Path
 import re
 import shutil
+import subprocess
+import sys
 import tempfile
 from urllib.parse import urlsplit
 
@@ -144,6 +146,10 @@ def build(root=ROOT):
         build_examples(stage, tool, SLUG)
         (stage / ".nojekyll").touch()
         add_tool_navigation(stage)
+        companion = root / "merged/cordcutbench"
+        if tool["id"] == "subscriptionaudit" and companion.is_dir():
+            subprocess.run([sys.executable, str(companion / "scripts/build.py")], check=True)
+            shutil.copytree(companion / "dist", stage / "cordcutbench")
         if output.exists():
             shutil.rmtree(output)
         shutil.copytree(stage, output)

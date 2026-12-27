@@ -46,6 +46,14 @@ jobs:
           python3 -m playwright install --with-deps chromium
       - name: Check application in a browser
         run: python3 tests/browser_smoke.py
+      - name: Check Cord Cut Bench
+        working-directory: merged/cordcutbench
+        run: |
+          python3 -m unittest discover -s tests -v
+          node --test tests/*.test.mjs
+          python3 tests/browser_smoke.py
+      - name: Verify the combined experience
+        run: python3 tests/combined.py
       - name: Save browser screenshots
         if: always()
         uses: actions/upload-artifact@v7

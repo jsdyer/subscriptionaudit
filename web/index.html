@@ -22,7 +22,7 @@
 <path d="M244 129a20 20 0 0 0-38 2m-4-15 3 16 14-5m-13 16a20 20 0 0 0 38-2m4 15-3-16-14 5" stroke="#2c2350" stroke-width="5" stroke-linejoin="round"/>
 <path d="M37 19q0 21 17 21-17 0-17 22 0-22-17-22 17 0 17-21M273 59q0 15 12 15-12 0-12 16 0-16-12-16 12 0 12-15" fill="#6948da"/>
 </svg></div>
-<nav class="jump"><a href="#form-title">Add a bill</a><a href="#budget">See totals</a><a href="#payment-methods">Compare payment fees</a></nav>
+<nav class="jump"><a href="#form-title">Add a bill</a><a href="#budget">See totals</a><a href="#television" id="tv-jump">Cable or streaming?</a><a href="#payment-methods">Compare payment fees</a></nav>
 <p id="example" hidden></p><noscript>Enable JavaScript to enter your own figures, or <a href="./examples/">read the worked examples</a>.</noscript>
 
 <div class="desk"><section><h2 id="form-title">Add a subscription</h2><p>Enter the full charge in Canadian dollars.</p>
@@ -35,6 +35,20 @@
 <p id="empty">Add your first subscription to see its annual cost.</p><ul id="records" class="records"></ul>
 <p class="note">Weekly estimates use 52 payments per year, every two weeks 26, and every four weeks 13. Monthly averages spread the annual estimate over 12 months. Your actual billing calendar can vary.</p></section></div>
 
+<section id="television">
+  <h2>Cable or streaming?</h2>
+  <p>Pick the months you’ll watch. Compare your whole budget with cable and with internet plus streaming.</p>
+  <div class="actions"><button id="tv-open" type="button" aria-expanded="false" aria-controls="tv-panel">Compare in my budget</button>
+  <a href="./cordcutbench/">Open Cord Cut Bench on its own</a></div>
+  <div id="tv-panel" hidden>
+    <label for="tv-bill">Monthly bill to replace in this preview</label>
+    <select id="tv-bill"><option value="">None · Add TV to the included bills</option></select>
+    <p class="note" id="tv-note"></p>
+    <div id="tv-totals" aria-live="polite" aria-atomic="true"></div>
+    <p class="note">Year 1 includes switching costs. Uncheck any overlapping streaming bills above to avoid counting them twice. Your saved bills stay unchanged.</p>
+    <div id="tv-editor"></div>
+  </div>
+</section>
 <section id="payment-methods"><h2>Compare automatic and manual payment fees</h2>
 <p>Enter the invoice total before payment-method fees. Use the rates and flat charges quoted to you. Leave unused fields blank.</p>
 <form id="fee-form"><div class="fields"><label>Invoice before fees (CAD)<input name="amount" inputmode="decimal" required maxlength="10" placeholder="250.00"></label>

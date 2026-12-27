@@ -1,0 +1,29 @@
+{
+  "id": "cordcutbench",
+  "title": "Cord Cut Bench",
+  "description": "Compare your cable bundle with internet and streaming. Pick the months you’ll subscribe and see when switching pays off.",
+  "category": "money",
+  "tags": [
+    "cord cutting",
+    "cable TV",
+    "streaming",
+    "subscriptions",
+    "internet",
+    "sports",
+    "season pass",
+    "bundle",
+    "monthly budget",
+    "promotion",
+    "break-even",
+    "Canada"
+  ],
+  "icon": "tv-minimal",
+  "url": "/cordcutbench/",
+  "source": "https://github.com/jsdyer/cordcutbench",
+  "hosting": "project",
+  "access": "browser",
+  "data_info": {
+    "mode": "local",
+    "detail": "Your monthly prices, switching costs and viewing calendar stay in the browser. The starting prices are examples."
+  }
+}
