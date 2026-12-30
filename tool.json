@@ -1,7 +1,7 @@
 {
   "id": "subscriptionaudit",
   "title": "Subscription Audit",
-  "description": "Add recurring bills to see your monthly and annual costs. Compare a cable bundle with seasonal streaming, or check payment fees.",
+  "description": "Compare recurring bills, payment fees and streaming costs. Try a first paycheque challenge to see how one bill changes a budget.",
   "category": "money",
   "tags": [
     "subscriptions",
@@ -11,7 +11,19 @@
     "budget",
     "cable",
     "streaming calendar",
-    "bundle prices"
+    "bundle prices",
+    "Money Playground",
+    "budget simulator",
+    "first job",
+    "first paycheque",
+    "cash flow",
+    "financial literacy",
+    "monthly bills",
+    "compound interest",
+    "savings",
+    "inflation",
+    "purchasing power",
+    "classroom"
   ],
   "icon": "wallet",
   "url": "/subscriptionaudit/",
@@ -20,7 +32,7 @@
   "access": "browser",
   "data_info": {
     "mode": "local",
-    "detail": "Calculations use the invoice amounts, billing frequencies, fees, usage and payment time you enter."
+    "detail": "Your bills, payment terms and usage stay in your browser. Money Playground uses fictional paycheques and costs."
   },
   "result_directory": {
     "path": "examples/",

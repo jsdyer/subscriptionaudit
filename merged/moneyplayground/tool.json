@@ -1,0 +1,16 @@
+{
+  "id": "moneyplayground",
+  "title": "Money Playground",
+  "description": "Try a fictional first paycheque. Change one monthly bill and see whether you can cover a surprise expense.",
+  "category": "money",
+  "tags": ["budget simulator", "first job", "first paycheque", "cash flow", "financial literacy", "monthly bills", "subscriptions", "compound interest", "savings", "inflation", "purchasing power", "classroom"],
+  "icon": "wallet",
+  "url": "/moneyplayground/",
+  "source": "https://github.com/jsdyer/moneyplayground",
+  "hosting": "project",
+  "access": "browser",
+  "data_info": {
+    "mode": "local",
+    "detail": "Fictional budgets and adjustable assumptions power both experiments in your browser."
+  }
+}

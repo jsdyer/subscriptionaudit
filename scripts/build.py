@@ -145,11 +145,12 @@ def build(root=ROOT):
             (directory / "index.html").write_text(body, encoding="utf-8")
         build_examples(stage, tool, SLUG)
         (stage / ".nojekyll").touch()
+        if root == ROOT and tool["id"] == "subscriptionaudit":
+            for section in ("cordcutbench", "moneyplayground"):
+                companion = root / "merged" / section
+                subprocess.run([sys.executable, str(companion / "scripts/build.py")], check=True)
+                shutil.copytree(companion / "dist", stage / section)
         add_tool_navigation(stage)
-        companion = root / "merged/cordcutbench"
-        if tool["id"] == "subscriptionaudit" and companion.is_dir():
-            subprocess.run([sys.executable, str(companion / "scripts/build.py")], check=True)
-            shutil.copytree(companion / "dist", stage / "cordcutbench")
         if output.exists():
             shutil.rmtree(output)
         shutil.copytree(stage, output)

@@ -54,6 +54,12 @@ jobs:
           python3 tests/browser_smoke.py
       - name: Verify the combined experience
         run: python3 tests/combined.py
+      - name: Check Money Playground
+        working-directory: merged/moneyplayground
+        run: |
+          node --test tests/*.test.mjs
+          python3 -m unittest discover -s tests -v
+          python3 tests/browser_smoke.py
       - name: Save browser screenshots
         if: always()
         uses: actions/upload-artifact@v7

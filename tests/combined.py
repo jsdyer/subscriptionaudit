@@ -1,4 +1,5 @@
-"""Open the two modes at their production path with no off-site traffic."""
+"""Open all three modes at their production path with no off-site traffic."""
+import os
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -15,12 +16,12 @@ class Handler(SimpleHTTPRequestHandler):
 with ThreadingHTTPServer(("127.0.0.1", 0), partial(Handler, directory=str(root / "dist"))) as server:
     Thread(target=server.serve_forever, daemon=True).start()
     with sync_playwright() as pw:
-        b = pw.chromium.launch()
+        b = pw.chromium.launch(executable_path=os.environ.get("COOLCODE_CHROMIUM"))
         for width in (360, 1180):
             errors = []
             p = b.new_page(viewport={"width":width, "height":920})
             p.on("pageerror", lambda error: errors.append(str(error)))
-            p.route("**/assets/**", lambda r: r.fulfill(status=204))
+            p.context.route("**/assets/**", lambda r: r.fulfill(status=204))
             p.set_default_timeout(6000)
             base = f"http://127.0.0.1:{server.server_port}/subscriptionaudit/"
             p.goto(base)
@@ -49,6 +50,22 @@ with ThreadingHTTPServer(("127.0.0.1", 0), partial(Handler, directory=str(root /
             assert p.locator("#tv-frame").get_attribute("src")=="./cordcutbench/"
             p.click("#tv-open")
             expect(p.locator("#tv-panel")).to_be_hidden()
+            # The challenge opens a fictional budget and leaves the draft in this tab.
+            with p.context.expect_page() as tab:
+                p.locator('#budget a[href="./moneyplayground/?scene=bike"]').click()
+            challenge = tab.value
+            challenge.wait_for_url(base + "moneyplayground/?scene=bike")
+            assert challenge.evaluate("window.opener === null && !document.referrer")
+            expect(challenge.locator("#gap")).to_have_text("$120 short")
+            challenge.click("#solve")
+            challenge.click("#apply")
+            expect(challenge.locator("#cost")).to_have_value("76")
+            expect(challenge.locator("#short")).to_have_text("None")
+            challenge.click("#parent-tool")
+            challenge.wait_for_url(base)
+            expect(challenge.locator("#annual")).to_have_text("$0.00")
+            challenge.close()
+            expect(p.locator("#annual")).to_have_text("$1,920.00")
             assert not errors, errors
             assert p.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
             p.close()

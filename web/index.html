@@ -5,7 +5,7 @@
 <a class="skip" href="#main">Skip to content</a><header><a href="https://coolcode.ca/">CoolCode.ca</a><a href="{{SOURCE_URL}}">Source code</a></header>
 <main id="main">
 <div class="cover"><div>
-<h1>{{TITLE}}</h1><p class="intro">See what each subscription costs per use, per month and per year. Try leaving one out to see how much you’d save.</p>
+<h1>{{TITLE}}</h1><p class="intro">Check the cost per use, month or year. Try leaving one bill out.</p>
 {{COMMITMENTS}}
 </div><svg class="cycle" viewBox="0 0 300 205" fill="none" aria-hidden="true">
 <ellipse cx="147" cy="110" rx="136" ry="69" transform="rotate(-17 147 110)" stroke="#9c8de8" stroke-dasharray="4 5" stroke-width="2"/>
@@ -22,17 +22,19 @@
 <path d="M244 129a20 20 0 0 0-38 2m-4-15 3 16 14-5m-13 16a20 20 0 0 0 38-2m4 15-3-16-14 5" stroke="#2c2350" stroke-width="5" stroke-linejoin="round"/>
 <path d="M37 19q0 21 17 21-17 0-17 22 0-22-17-22 17 0 17-21M273 59q0 15 12 15-12 0-12 16 0-16-12-16 12 0 12-15" fill="#6948da"/>
 </svg></div>
-<nav class="jump"><a href="#form-title">Add a bill</a><a href="#budget">See totals</a><a href="#television" id="tv-jump">Cable or streaming?</a><a href="#payment-methods">Compare payment fees</a></nav>
+<nav class="jump"><a href="#form-title">Add a bill</a><a href="#budget">Totals</a><a href="#television" id="tv-jump">Cable or streaming?</a><a href="#payment-methods">Payment fees</a><a id="money-challenge" href="./moneyplayground/" target="_blank" rel="noopener noreferrer" aria-label="Try a budget challenge in a new tab">Budget challenge ↗︎</a></nav>
 <p id="example" hidden></p><noscript>Enable JavaScript to enter your own figures, or <a href="./examples/">read the worked examples</a>.</noscript>
 
-<div class="desk"><section><h2 id="form-title">Add a subscription</h2><p>Enter the full charge in Canadian dollars.</p>
-<form id="form"><div class="fields"><label>Subscription name<input id="name" required maxlength="100" placeholder="e.g. Music membership"></label><label>Charge (CAD)<input id="amount" type="text" inputmode="decimal" pattern="[0-9]+([.][0-9]{1,2})?" maxlength="11" required placeholder="12.99"></label>
+<div class="desk"><section><h2 id="form-title">Add a subscription</h2>
+<form id="form"><div class="fields"><label>Subscription name<input id="name" required maxlength="100" placeholder="e.g. Music membership"></label><label>Full charge (CAD)<input id="amount" type="text" inputmode="decimal" pattern="[0-9]+([.][0-9]{1,2})?" maxlength="11" required placeholder="12.99"></label>
 <label>Billing interval<select id="period"></select></label><label>Uses per month (optional)<input type="number" id="uses" min="0.01" max="1000000" step="0.01" placeholder="e.g. 5"></label></div>
 <div class="actions"><button id="add">Add subscription</button><button type="button" class="secondary" id="cancel" hidden>Cancel edit</button></div>
 </form><p><a href="?example=streaming-cost-per-use">Try a streaming example</a></p></section>
 <section id="budget"><h2>Your recurring costs</h2><div class="totals" aria-live="polite"><div><span>Monthly average</span><strong id="monthly">$0.00</strong></div><div><span>Annual estimate</span><strong id="annual">$0.00</strong></div></div>
 <div id="scenario" hidden><p id="difference" role="status"></p><button type="button" id="restore" class="secondary" hidden>Include all</button></div>
 <p id="empty">Add your first subscription to see its annual cost.</p><ul id="records" class="records"></ul>
+<p>Could a smaller subscription bill cover a $420 bike repair? <a href="./moneyplayground/?scene=bike" target="_blank" rel="noopener noreferrer">Try a fictional paycheque in Money Playground ↗︎</a></p>
+<p class="note">The challenge opens in a new tab. Your bills stay here.</p>
 <p class="note">Weekly estimates use 52 payments per year, every two weeks 26, and every four weeks 13. Monthly averages spread the annual estimate over 12 months. Your actual billing calendar can vary.</p></section></div>
 
 <section id="television">
